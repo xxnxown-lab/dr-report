@@ -18,12 +18,17 @@ export function parseSheetText(text: string, codePrefix = 'Dr-'): ParsedSheet {
   }
   if (dateRowIdx === -1) return { dateLabels: [], products: [] };
 
+  // 판매량을 합산할 채널 열. 2026-11 시트 양식이 바뀌어 채널명이 달라졌다.
+  // 채널 행에 구 양식 이름이 있으면 구 양식 3개만, 없으면 신 양식 6개를 모두 합산한다.
+  const LEGACY_CHANNELS = ['오켓', '카페', '네버'];
+  const CURRENT_CHANNELS = ['오픈마켓', '카카오', '쿠팡', 'CAFE24', '스토어팜', '풀필먼트'];
+
   let channelRowIdx = -1;
+  let channels: string[] = [];
   for (let i = dateRowIdx + 1; i < nonEmpty.length; i++) {
-    if (nonEmpty[i].some((c) => ['오켓', '카페', '네버'].includes(c.trim()))) {
-      channelRowIdx = i;
-      break;
-    }
+    const cells = nonEmpty[i].map((c) => c.trim());
+    if (cells.some((c) => LEGACY_CHANNELS.includes(c))) { channels = LEGACY_CHANNELS; channelRowIdx = i; break; }
+    if (cells.some((c) => CURRENT_CHANNELS.includes(c))) { channels = CURRENT_CHANNELS; channelRowIdx = i; break; }
   }
   if (channelRowIdx === -1) return { dateLabels: [], products: [] };
 
@@ -46,7 +51,7 @@ export function parseSheetText(text: string, codePrefix = 'Dr-'): ParsedSheet {
       }
     }
 
-    if (currentLabel && ['오켓', '카페', '네버'].includes(chanCell)) {
+    if (currentLabel && channels.includes(chanCell)) {
       dateColMap.get(currentLabel)?.push(col);
     }
   }
