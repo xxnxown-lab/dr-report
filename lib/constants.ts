@@ -224,38 +224,44 @@ export const BANCOR_CODE_MAP: Record<string, string> = {
   'Va-0066':   '아몬드세럼',
 };
 
-export const ODROY_PRODUCT_LIST = [
-  { grade: 'A' as const, name: '모공수축크림' },
-  { grade: 'A' as const, name: '등잡티크림' },
-  { grade: 'A' as const, name: '모공미스트' },
-  { grade: 'B' as const, name: '필 샷' },
-  { grade: 'B' as const, name: '리프팅세럼' },
-  { grade: 'B' as const, name: '폼클렌징' },
-  { grade: 'B' as const, name: '톤업선크림' },
-  { grade: 'B' as const, name: '중주파기기' },
-  { grade: 'B' as const, name: '시카앰플' },
-  { grade: 'C' as const, name: '선인장세럼' },
-  { grade: 'C' as const, name: '미백선스틱' },
-  { grade: 'C' as const, name: '니드솝' },
-  { grade: 'C' as const, name: '토너패드' },
-  { grade: 'C' as const, name: '모공수축토너' },
+// 2026-11-29: 신제품(스피큘 레티날샷/레티놀앰플/검정콩앰플) 추가, 등잡티크림→바디잡티크림, 미백선스틱 제외.
+// 마지막 3개(구 C등급)는 등급 칸을 비워서 표시한다 (grade: null).
+export const ODROY_PRODUCT_LIST: { grade: Grade | null; name: string }[] = [
+  { grade: 'A', name: '모공수축크림' },
+  { grade: 'A', name: '스피큘 레티날샷' },
+  { grade: 'A', name: '모공미스트' },
+  { grade: 'B', name: '필 샷' },
+  { grade: 'B', name: '레티놀앰플' },
+  { grade: 'B', name: '바디잡티크림' },
+  { grade: 'B', name: '리프팅세럼' },
+  { grade: 'B', name: '폼클렌징' },
+  { grade: 'B', name: '모공수축토너' },
+  { grade: 'B', name: '톤업선크림' },
+  { grade: 'B', name: '중주파기기' },
+  { grade: 'B', name: '시카앰플' },
+  { grade: 'B', name: '선인장세럼' },
+  { grade: null, name: '검정콩앰플' },
+  { grade: null, name: '니드솝' },
+  { grade: null, name: '토너패드' },
 ];
 
 export const ODROY_CODE_MAP: Record<string, string> = {
   'Od-006': '모공수축크림',
-  'Od-011': '등잡티크림',
+  'Od-023': '스피큘 레티날샷',
   'Od-020': '모공미스트',
   'Od-022': '필 샷',
+  'Od-008': '레티놀앰플',
+  'Od-011': '바디잡티크림',
   'Od-005': '리프팅세럼',
   'Od-004': '폼클렌징',
+  'Od-019': '모공수축토너',
   'Od-012': '톤업선크림',
   'Od-014': '중주파기기',
   'Od-016': '시카앰플',
   'Od-015': '선인장세럼',
-  'Od-013': '미백선스틱',
+  'Od-017': '검정콩앰플',
   'Od-021': '니드솝',
   'Od-018': '토너패드',
-  'Od-019': '모공수축토너',
 };
 
 export const CHUNGMIJUNG_PRODUCT_LIST = [
@@ -332,7 +338,7 @@ export const BIOGA_CODE_MAP: Record<string, string> = {
   'Bi-013': '포포크림',
 };
 
-export const BRAND_PRODUCT_LISTS: Record<Brand, { grade: Grade; name: string }[]> = {
+export const BRAND_PRODUCT_LISTS: Record<Brand, { grade: Grade | null; name: string }[]> = {
   dr:           PRODUCT_LIST,
   hoho:         HOHOEMI_PRODUCT_LIST,
   bancor:       BANCOR_PRODUCT_LIST,
