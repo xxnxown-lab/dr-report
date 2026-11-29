@@ -1,7 +1,7 @@
 import * as XLSX from 'xlsx';
 
 // 시딩 탭: 광고 엑셀(Campaign name 기준)을 구글시트 B열 광고명 순서에 맞춰 붙여넣을 값으로 변환한다.
-// 광고명 끝이 _B / _B_all 이면 인스타그램(브랜디드), _S(_...)면 틱톡(스파크애즈) — 플랫폼별 엑셀을 따로 받는다.
+// 광고명 끝이 _B(_...) 이면 인스타그램(브랜디드), _S(_...)면 틱톡(스파크애즈) — 플랫폼별 엑셀을 따로 받는다.
 // 시트 열 사이에 손대면 안 되는 열(P~R 등)이 있어서, 연속된 열끼리 묶어 복사 블록 단위로 붙여넣는다.
 
 // tiktokFq: 틱톡 7일간 엑셀 — 틱톡 광고의 M열(FQ)만 따로 채운다
@@ -35,7 +35,8 @@ export const SEEDING_PLATFORMS: SeedingPlatform[] = ['insta', 'tiktok', 'tiktokF
 export const SEEDING_CONFIG: Record<SeedingPlatform, PlatformConfig> = {
   insta: {
     label: '인스타그램 (브랜디드)',
-    pattern: /_B(_all)?$/,
+    // _B, _B_all, _B_30일 처럼 _B 뒤 접미사도 허용
+    pattern: /_B(_.*)?$/,
     headers: {
       cost: 'cost per outbound click',
       clicks: 'unique outbound clicks',
