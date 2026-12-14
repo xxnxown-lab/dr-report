@@ -69,27 +69,13 @@ export interface OliveyoungProductDef {
   sumMatches?: boolean;
 }
 
+// 2026-12-14 사용자 요청: 닥터아돌 올리브영 결과는 아래 4개 제품만 표시한다 (합계도 4개 기준).
+// 화면/클립보드 복사/엑셀 다운로드 모두 이 목록을 따른다.
 export const DR_OLIVEYOUNG_PRODUCTS: OliveyoungProductDef[] = [
   { keywords: ['위솔보'],             displayName: '위점막 보호엔 위솔보' },
   { keywords: ['히알'],               displayName: '히알바이오틱스' },
-  { keywords: ['베타카로틴'],         displayName: '베타카로틴 레몬맛 오메가3' },
-  { keywords: ['망고'],               displayName: '멀티비타민 망고맛 곰젤리' },
-  { keywords: ['아이오딘'],           displayName: '아이오딘 멀티비타민 우먼' },
-  { keywords: ['테아닌'],             displayName: 'L-테아닌 이지먼스' },
-  { keywords: ['칼마비'],             displayName: '칼슘마그네슘비타민D+' },
-  { keywords: ['이뮨', '엽산'],       displayName: '엽산' },
-  { keywords: ['프로폴리스'],         displayName: '프로폴리스아연C' },
-  { keywords: ['판토스'],             displayName: '판토스멀티비타민' },
-  { keywords: ['블랙'],               displayName: '블랙 프로바이오틱스' },
   { keywords: ['카테킨', '아세로라'], displayName: '카테킨아세로라CD', sumMatches: true },
-  { keywords: ['밀크'],               displayName: '밀크씨슬' },
-  { keywords: ['식물성', '알티지'],   displayName: '식물성알티지오메가3' },
-  { keywords: ['루테인'],             displayName: '루테인' },
-  { keywords: ['비헴철', '혬철'],     displayName: '철분' },
-  { keywords: ['프롬하이'],           displayName: '프롬하이' },
   { keywords: ['비오틴'],             displayName: '비오틴' },
-  { keywords: ['FeD', 'fed'],         displayName: '베이비 FeD유산균' },
-  { keywords: ['21포'],               displayName: '위디어트' },
 ];
 
 // 오드로이 올리브영 품목: 실제 올리브영 시트(Od 올리브영 판매현황) 컬럼명 기준.
