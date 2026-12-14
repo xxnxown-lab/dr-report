@@ -1,6 +1,7 @@
 import type { ParsedSheet, SheetProduct } from './types';
 import type { Brand } from './constants';
-import { BRAND_PRODUCT_LISTS, ROAS_COLUMN_OVERRIDES } from './constants';
+import { BRAND_CONFIG, BRAND_PRODUCT_LISTS, ROAS_COLUMN_OVERRIDES } from './constants';
+import { SHEET_NAME_TO_CODE } from './sheetNameCodes';
 
 export function parseSheetText(text: string, codePrefix = 'Dr-'): ParsedSheet {
   const lines = text.split('\n');
@@ -58,25 +59,42 @@ export function parseSheetText(text: string, codePrefix = 'Dr-'): ParsedSheet {
 
   const dateLabels = Array.from(dateColMap.keys());
 
-  let codeCol = 0;
-  for (let i = channelRowIdx + 1; i < nonEmpty.length; i++) {
+  // 구 양식: 코드 열(Dr-001 등) + 바로 오른쪽 제품명 열.
+  // 신 양식(2026-12~): 코드 열 없이 제품명이 "[닥터아돌] 제품명" 형식. 이름으로 기존 코드를 찾아 붙인다.
+  let codeCol = -1;
+  let bracketNameCol = -1;
+  for (let i = channelRowIdx + 1; i < nonEmpty.length && codeCol === -1; i++) {
     const row = nonEmpty[i];
     for (let c = 0; c < row.length; c++) {
-      if (/^[A-Za-z]{1,4}-\d+/.test((row[c] || '').trim())) {
-        codeCol = c;
-        break;
-      }
+      const cell = (row[c] || '').trim();
+      if (/^[A-Za-z]{1,4}-\d+/.test(cell)) { codeCol = c; break; }
+      if (bracketNameCol === -1 && /^\[[^\]]+\]/.test(cell)) bracketNameCol = c;
     }
-    if (codeCol > 0) break;
   }
-  const nameCol = codeCol + 1;
+  const codeless = codeCol === -1 && bracketNameCol !== -1;
+  const nameCol = codeless ? bracketNameCol : codeCol + 1;
+  const brandLabel = Object.values(BRAND_CONFIG).find((b) => b.codePrefix === codePrefix)?.label ?? '';
+  const nameToCode = new Map(
+    Object.entries(SHEET_NAME_TO_CODE[brandLabel] ?? {}).map(([n, c]) => [n.replace(/\s+/g, ''), c]),
+  );
 
   const products: SheetProduct[] = [];
 
   for (let i = channelRowIdx + 1; i < nonEmpty.length; i++) {
     const row = nonEmpty[i];
-    const code = (row[codeCol] || '').trim();
-    const name = (row[nameCol] || '').trim();
+    let code: string;
+    let name = (row[nameCol] || '').trim();
+
+    if (codeless) {
+      const m = name.match(/^\[([^\]]+)\]\s*(.*)$/);
+      if (!m || m[1].trim() !== brandLabel || !m[2]) continue;
+      const rest = m[2].trim();
+      // 대응표에 없는 신제품은 이름 기반 임시 코드를 붙여 키워드/AI 분류로 넘긴다.
+      code = nameToCode.get(rest.replace(/\s+/g, '')) ?? `${codePrefix}NEW:${rest}`;
+      name = `${brandLabel} ${rest}`; // 구 양식과 같은 "브랜드 제품명" 형태로 맞춘다.
+    } else {
+      code = codeCol === -1 ? '' : (row[codeCol] || '').trim();
+    }
 
     if (!code.startsWith(codePrefix) || !name) continue;
 
