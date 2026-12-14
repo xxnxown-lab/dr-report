@@ -44,6 +44,9 @@ export const HOHOEMI_PRODUCT_LIST = [
 export const DR_CODE_MAP: Record<string, string> = {
   'Dr-007': '오메가3',
   'Dr-028': '식물성 오메가3',
+  // 신 양식 이름 "바츠 프루토진 유산균 베이비키즈"가 '베이비+유산균' 키워드로 Fed유산균에 잘못 잡히지 않도록 코드로 고정.
+  'Dr-030': '바츠유산균',
+  'Dr-032': 'Fed유산균',
 };
 
 export const HOHOEMI_CODE_MAP: Record<string, string> = {

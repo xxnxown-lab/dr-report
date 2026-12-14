@@ -203,8 +203,9 @@ export function keywordMap(productName: string): string | null {
   const n = productName.toLowerCase().replace(/\s+/g, '');
   if (n.includes('히카바이오틱스')) return '위디어트';
   if (n.includes('히알바이오틱스')) return '히알바이오틱스';
-  if (n.includes('fed') || (n.includes('베이비') && n.includes('유산균'))) return 'Fed유산균';
+  // 바츠를 먼저 확인: 신 양식 이름 "바츠 프루토진 유산균 베이비키즈"에 '베이비'가 들어가 있다.
   if (n.includes('바츠') || n.includes('bl유산균')) return '바츠유산균';
+  if (n.includes('fed') || (n.includes('베이비') && n.includes('유산균'))) return 'Fed유산균';
   if (n.includes('위솔보')) return '위솔보';
   if (n.includes('위디어트')) return '위디어트';
   if (n.includes('칼마디') || n.includes('칼슘마그네슘')) return '칼마디';
